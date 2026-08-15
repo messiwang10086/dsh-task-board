@@ -1,0 +1,414 @@
+/* The board surface. Styling uses --dsw-* tokens only, so the board follows
+   the active theme without knowing which one is active. */
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  /* The overlay layer is click-through until an entry opts back in; the board
+     is a full surface, so it takes pointer events for its whole area. */
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+}
+
+.title {
+  color: var(--dsw-alias-label-primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  margin: 0;
+}
+
+.count {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.headerSpacer {
+  flex: 1;
+}
+
+.notice {
+  flex: none;
+  padding: 8px 16px;
+  color: var(--dsw-alias-label-secondary);
+  background: var(--dsw-alias-bg-layer-2);
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.columns {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 0;
+  padding: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.column {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 264px;
+  max-height: 100%;
+  min-height: 120px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2);
+  /* An elevated surface retints its own scrollbar; see ui-theme's rebinding
+     contract. */
+  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+}
+
+/* Per-status column tint, following multica's columnBg. These sit after
+   `.column` so the same-specificity override wins on source order. */
+.columnToneNeutral {
+  background: var(--dsw-alias-bg-layer-2);
+}
+
+.columnToneRunning {
+  background: var(--dsw-alias-state-warn-tertiary);
+}
+
+.columnToneReview {
+  background: var(--dsw-alias-state-success-tertiary);
+}
+
+.columnToneDone {
+  background: var(--dsw-alias-state-business-tertiary);
+}
+
+.columnOver {
+  border-color: var(--dsw-alias-label-tertiary);
+}
+
+.columnHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: none;
+  padding: 10px 12px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.columnTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.columnCount {
+  flex: none;
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.mutedDot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-quaternary);
+}
+
+.columnAdd {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.columnAdd:hover,
+.columnAdd:focus-visible {
+  background: var(--dsw-alias-button-ghost-active-fill);
+  color: var(--dsw-alias-label-primary);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 48px;
+  padding: 0 8px 10px;
+  overflow-y: auto;
+}
+
+.compose {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: none;
+  padding-bottom: 8px;
+}
+
+.composeInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.typeSelect {
+  flex: none;
+  max-width: 96px;
+  box-sizing: border-box;
+  height: 28px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 6px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  padding: 0 4px;
+}
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-1);
+  cursor: grab;
+  font: inherit;
+  color: inherit;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--dsw-alias-label-tertiary);
+}
+
+.cardDragging {
+  opacity: 0.5;
+}
+
+.cardIdRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cardIdGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cardId {
+  color: var(--dsw-alias-label-tertiary);
+  font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.cardType {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.outcome {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.outcomeCompleted {
+  background: var(--dsw-alias-state-success-tertiary);
+  color: var(--dsw-alias-state-success-primary);
+}
+
+.outcomeFailed {
+  background: var(--dsw-alias-state-error-secondary);
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.outcomeCancelled {
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-secondary);
+}
+
+.cardTitle {
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.cardDetail {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cardSession {
+  min-width: 0;
+  flex: 1;
+  color: var(--dsw-alias-label-secondary);
+  font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  background: 0 0;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cardSession:hover,
+.cardSession:focus-visible {
+  color: var(--dsw-alias-label-primary);
+  text-decoration: underline;
+}
+
+.cardUnlinked {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 16px;
+  flex: 1;
+}
+
+.cardRun {
+  flex: none;
+  color: var(--dsw-alias-label-secondary);
+  background: 0 0;
+  border: 0;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 11px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.cardRun:hover,
+.cardRun:focus-visible {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.cardRunning {
+  flex: none;
+  color: var(--dsw-alias-state-warn-label);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.cardRemove {
+  flex: none;
+  color: var(--dsw-alias-label-tertiary);
+  background: 0 0;
+  border: 0;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 11px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.cardRemove:hover,
+.cardRemove:focus-visible {
+  color: var(--dsw-alias-label-primary);
+}
+
+.empty {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  padding: 6px 4px;
+}
+
+/* Off-screen drag image the browser snapshots at dragstart. Positioned far off
+   the viewport so it never paints in the surface, but still rendered so its
+   styling survives the copy. */
+.dragGhost {
+  position: fixed;
+  top: -1000px;
+  left: -1000px;
+  box-sizing: border-box;
+  width: 224px;
+  padding: 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  transform: rotate(2deg);
+  pointer-events: none;
+}
